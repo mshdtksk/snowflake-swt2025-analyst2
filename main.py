@@ -10,9 +10,9 @@ MAX_ATTEMPTS_MAIN = 100
 MAX_HINTS = 2
 
 # Cortex Analyst設定
-DATABASE = "SNOWFLAKE_LEARNING_DB"
-SCHEMA = "CORTEX_ANALYST_DEMO"
-STAGE = "RAW_DATA"
+DATABASE = "<DATABASE_NAME>"
+SCHEMA = "<SCHEMA_NAME>"
+STAGE = "<STAGE_NAME>"
 FILE = "semantic_model_J_CI_FD20.yaml"
 
 # === ユーティリティ関数（utilsモジュールの代替） ===
@@ -69,7 +69,7 @@ def get_snowflake_connection():
                 user=st.secrets.snowflake.user,
                 password=st.secrets.snowflake.password,
                 account=st.secrets.snowflake.account,
-                host=st.secrets.snowflake.get('host', 'FSUOFLI-SQ50969.snowflakecomputing.com'),
+                host=st.secrets.snowflake.get('host', '<ACCOUNT_DOMAIN>'),
                 port=st.secrets.snowflake.get('port', 443),
                 warehouse=st.secrets.snowflake.get('warehouse', 'COMPUTE_WH'),
                 role=st.secrets.snowflake.get('role', 'ACCOUNTADMIN'),
@@ -334,4 +334,5 @@ if __name__ == "__main__":
     except ImportError:
         pass
     
+
     run()
